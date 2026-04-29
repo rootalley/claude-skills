@@ -1,0 +1,13 @@
+# apa-title-case — APA 7th edition (default settings)
+#
+# This is the default configuration. Copy to the directory where you keep
+# your title-case config and rename it config.toml.
+
+title_case_style = "apa"
+hyphenated_word_capitalization = "both_segments"
+title_case_languages = ["en"]
+preserve_case_file = "../preserve_case.txt"
+preserve_case_user_file = ""
+major_word_length_threshold = 4
+capitalize_after_colon = true
+warn_on_unknown_mixed_case = true
