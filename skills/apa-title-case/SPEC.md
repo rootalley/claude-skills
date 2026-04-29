@@ -70,11 +70,11 @@ Examples (default behavior):
 
 - "Self-Regulation" — both segments capitalized
 - "Problem-Solving" — both segments capitalized
-- "State-of-the-Art" at start of title — first segment capitalized, internal segments lowercased per minor-word rules; trailing "Art" capitalized as a major word
-- "co-author" mid-title — lowercased (would not be capitalized unhyphenated either)
+- "State-of-the-Art" at start of title — first segment capitalized, internal minor-word segments ("of", "the") lowercased per minor-word rules; trailing "Art" capitalized as a non-minor word
+- "Co-Author" mid-title — both segments capitalized ("co" is not in the minor-word list; "author" is ≥4 letters)
 - "Re-Evaluation" — both segments capitalized when the word is in a capitalized position
 
-The rule applies recursively: a hyphenated word with three or more segments capitalizes each segment that, in isolation, would be capitalized.
+The rule applies per-segment: each segment of a hyphenated word is evaluated independently by standard APA rules (minor words below the length threshold stay lowercase; all other segments capitalize). The "both_segments" label reflects the common case of two major-word segments; minor-word segments are never forced to capitalize. The skill does not POS-tag segments to distinguish prefixes ("co-") from standalone words — any segment not in the minor-word list is treated as capitalizable.
 
 ### 3.4 Acronyms and initialisms
 
@@ -671,7 +671,7 @@ Given a hyphenated token like `state-of-the-art`:
 1. Split on hyphens into segments.
 2. For each segment, determine whether it would be capitalized in isolation according to the configured style.
 3. Apply `hyphenated_word_capitalization`:
-   - `"both_segments"`: if any segment would be capitalized, capitalize all segments. (This is the rule per Steven's preference.)
+   - `"both_segments"`: evaluate each segment independently by APA rules. Minor-word segments (below the length threshold and in the minor-word list) stay lowercase; all other segments capitalize. The first segment additionally inherits the token-level force-capitalize flag. Example: "state-of-the-art" → "State-of-the-Art" ("of"/"the" are minor; "art" is not).
    - `"first_only"`: capitalize only the first segment if it would be capitalized; lowercase the rest unless they are proper nouns (in the preserve-case list).
    - `"preserve_input"`: leave the token as input.
 4. Reassemble with hyphens.
@@ -771,7 +771,8 @@ These are anchor cases that verify the spec's documented behavior:
 | `iphone vs android: a comparison` | `iPhone vs Android: A Comparison` |
 | `learning latex for academic writing` | `Learning LaTeX for Academic Writing` |
 | `the unity and diversity of executive functions` | `The Unity and Diversity of Executive Functions` |
-| `co-author of the paper` | `Co-Author of the Paper` (first word forces caps; both-segments rule applies) |
+| `co-author of the paper` | `Co-Author of the Paper` (first word forces caps; "author" ≥4 letters → capitalized) |
+| `the co-author of the paper` | `The Co-Author of the Paper` ("co" not in minor-word list → capitalized mid-title) |
 | `where the wild things are` | `Where the Wild Things Are` |
 | `to be or not to be` | `To Be or Not to Be` (first "To" capitalized as first word; "to" lowercase mid-title) |
 
