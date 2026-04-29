@@ -23,7 +23,7 @@ def test_articles_present():
 
 
 def test_short_prepositions_present():
-    for word in ("at", "by", "for", "in", "of", "off", "on", "out", "per", "to", "up", "via"):
+    for word in ("at", "by", "for", "in", "of", "off", "on", "out", "per", "to", "up", "via", "vs"):
         assert word in SHORT_PREPOSITIONS
 
 

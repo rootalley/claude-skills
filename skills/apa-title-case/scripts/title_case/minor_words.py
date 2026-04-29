@@ -8,7 +8,7 @@ from __future__ import annotations
 ARTICLES: frozenset[str] = frozenset({"a", "an", "the"})
 
 SHORT_PREPOSITIONS: frozenset[str] = frozenset(
-    {"at", "by", "for", "in", "of", "off", "on", "out", "per", "to", "up", "via"}
+    {"at", "by", "for", "in", "of", "off", "on", "out", "per", "to", "up", "via", "vs"}
 )
 
 COORDINATING_CONJUNCTIONS: frozenset[str] = frozenset(

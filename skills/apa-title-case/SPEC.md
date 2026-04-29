@@ -652,7 +652,7 @@ ARTICLES = {"a", "an", "the"}
 
 SHORT_PREPOSITIONS = {
     "at", "by", "for", "in", "of", "off", "on",
-    "out", "per", "to", "up", "via",
+    "out", "per", "to", "up", "via", "vs",
 }
 
 COORDINATING_CONJUNCTIONS = {
