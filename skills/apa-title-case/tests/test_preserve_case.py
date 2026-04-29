@@ -4,8 +4,6 @@ import pytest
 import warnings as warnings_module
 from pathlib import Path
 
-import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 from title_case.preserve_case import load_preserve_case, PreserveCaseSet
 from title_case.exceptions import PreserveCaseFileError

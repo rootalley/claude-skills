@@ -3,8 +3,6 @@
 import pytest
 from pathlib import Path
 
-import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 from title_case.caser import apply_apa, apply_title_case_style, apply_sentence_case
 
