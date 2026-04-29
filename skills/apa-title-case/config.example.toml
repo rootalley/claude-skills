@@ -1,0 +1,45 @@
+# apa-title-case configuration
+# Copy this file to config.toml and edit as needed.
+# All values shown are the defaults.
+
+# Title case style.
+# Options:
+#   "apa"           — APA 7th edition rules with skill's documented deviations
+#   "title_case"    — Capitalize every word
+#   "sentence_case" — Only first word and preserve-case entries
+#   "as_provided"   — Pass through unchanged (no transformation)
+title_case_style = "apa"
+
+# How to handle hyphenated words in capitalized positions.
+# Options:
+#   "both_segments"   — Each segment evaluated independently by APA rules;
+#                       minor-word segments stay lowercase (default / Steven's preference)
+#   "first_only"      — Capitalize only the first segment (strict APA)
+#   "preserve_input"  — Leave hyphenated words unchanged
+hyphenated_word_capitalization = "both_segments"
+
+# Languages to apply title casing to. Other languages pass through unchanged.
+# Use ISO 639-1 codes. Note: only English APA rules are implemented; adding
+# other codes applies English rules to those languages, which is usually wrong.
+title_case_languages = ["en"]
+
+# Path to the preserve-case allowlist (acronyms and special-cased words).
+# Relative paths are resolved from this config file's directory.
+preserve_case_file = "preserve_case.txt"
+
+# Path to a personal supplement file for the preserve-case allowlist.
+# Entries here are merged with the main file at runtime; your file wins on conflicts.
+# Set to empty string "" to disable. Create the file yourself as needed.
+preserve_case_user_file = ""
+
+# Minimum word length to always capitalize, regardless of part of speech.
+# APA 7 uses 4. Some style guides use 5.
+major_word_length_threshold = 4
+
+# Whether to capitalize the first word after a colon.
+# APA 7: yes. Some other styles: only if it begins an independent clause.
+capitalize_after_colon = true
+
+# Whether to emit warnings when encountering input words with mixed case
+# that are not in the preserve-case allowlist.
+warn_on_unknown_mixed_case = true
