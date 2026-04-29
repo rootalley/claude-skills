@@ -1,0 +1,8 @@
+# Test preserve-case entries (alphabetized: AI, API, CPU, iPhone, LaTeX, macOS, New York Times)
+AI
+API
+CPU
+iPhone
+LaTeX
+macOS
+New York Times
