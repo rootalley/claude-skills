@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude Code
+.claude/
+CLAUDE.md.local
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# User config / secrets
+config.toml
+*.local.toml
+.env
+.env.local
+
+# Skill-specific user data (don't commit personal bib files, PDFs, etc.)
+*.bib.local
+preserve_case_user.txt
+
+# Build artifacts
+*.log
+*.tmp
