@@ -1,0 +1,18 @@
+# Alternative config: classic BibTeX compatibility mode.
+# Use when your LaTeX setup expects traditional BibTeX conventions.
+# Only keys that differ from the defaults are shown.
+
+# Classic BibTeX uses "year" not "date"
+date_field = "year"
+
+# Double-hyphen page ranges
+range_separator = "latex_double"
+
+# Single-brace title protection (let BibTeX decide capitalisation)
+title_protection = "single_brace"
+
+# No title casing — pass titles through unchanged
+title_case = "preserve_input"
+
+# Crossref email (replace with your address for polite-pool access)
+crossref_email = ""

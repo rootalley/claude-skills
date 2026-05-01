@@ -1,0 +1,11 @@
+# Alternative config: author-year citation keys with abbreviated titles.
+# Copy to config.toml and adjust to taste.
+# Only keys that differ from the defaults are shown.
+
+# Author-year keys: miyake2000, diamond2015unity
+key_style = "author_year_word"
+key_fallback = "author_year"
+key_case = "lower"
+
+# Crossref email (replace with your address for polite-pool access)
+crossref_email = ""
