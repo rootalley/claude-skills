@@ -1,0 +1,16 @@
+{
+  "paperId": "abc123",
+  "title": "The Unity and Diversity of Executive Functions and Their Contributions to Complex Frontal Lobe Tasks",
+  "year": 2000,
+  "venue": "Cognitive Psychology",
+  "authors": [
+    {"authorId": "1", "name": "Akira Miyake"},
+    {"authorId": "2", "name": "Naomi P. Friedman"},
+    {"authorId": "3", "name": "Michael J. Emerson"}
+  ],
+  "abstract": "This paper examines the nature and structure of executive functions (EFs).",
+  "externalIds": {
+    "DOI": "10.1037/0096-3445.137.2.201"
+  },
+  "publicationTypes": ["JournalArticle"]
+}
