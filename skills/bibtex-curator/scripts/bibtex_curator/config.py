@@ -131,6 +131,14 @@ def load_config(path: Path | None = None) -> Config:
     return _validate(raw, config_path.parent)
 
 
+def load_config_with_defaults(path: Path | None = None) -> Config:
+    """Load config from *path*; fall back to built-in defaults if no file exists."""
+    config_path = path or DEFAULT_CONFIG_PATH
+    if not config_path.exists():
+        return _validate({}, config_path.parent)
+    return load_config(config_path)
+
+
 def _validate(raw: dict[str, Any], base: Path) -> Config:
     errors: list[str] = []
     merged: dict[str, Any] = {**_DEFAULTS, **raw}
