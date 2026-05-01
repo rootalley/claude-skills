@@ -42,7 +42,7 @@ def test_all_defaults_load(tmp_path: Path) -> None:
     assert cfg.key_case == "lower"
     assert cfg.sort_order == "key"
     assert cfg.field_order_style == "semantic_per_type"
-    assert cfg.placeholder_style == "empty_braces"
+    assert cfg.placeholder_style == "todo"
     assert cfg.dry_run_default is True
     assert cfg.find_pdf_tag == "find-pdf"
     assert cfg.secondary_lookup == "on_incomplete"

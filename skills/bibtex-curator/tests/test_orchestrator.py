@@ -63,8 +63,9 @@ class TestAddPlaceholders:
             fields={"author": "Smith, John", "title": "Foo", "date": "2020"},
         )
         result, warnings = _add_placeholders(entry, c)
-        assert result.fields.get("journal") == c.placeholder_style
-        assert result.fields.get("volume") == c.placeholder_style
+        # placeholder_style "todo" writes "TODO" as the field text
+        assert result.fields.get("journal") == "TODO"
+        assert result.fields.get("volume") == "TODO"
         assert any("journal" in w for w in warnings)
 
     def test_present_fields_not_overwritten(self, tmp_path):

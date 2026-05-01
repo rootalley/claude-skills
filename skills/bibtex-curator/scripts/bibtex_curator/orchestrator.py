@@ -106,15 +106,23 @@ def _apply_title_casing(entry: BibEntry, config: Config) -> BibEntry:
     return replace(entry, fields=new_fields)
 
 
+_PLACEHOLDER_TEXT: dict[str, str | None] = {
+    "todo":              "TODO",
+    "empty_braces":      "",
+    "omit_with_warning": None,  # field omitted
+}
+
+
 def _add_placeholders(entry: BibEntry, config: Config) -> tuple[BibEntry, list[str]]:
     """Add placeholder values for missing required fields; return (entry, warnings)."""
     required = _REQUIRED_FIELDS.get(entry.entry_type, [])
-    placeholder = config.placeholder_style
+    placeholder = _PLACEHOLDER_TEXT.get(config.placeholder_style, "TODO")
     warnings: list[str] = []
     new_fields = dict(entry.fields)
     for f in required:
         if not new_fields.get(f):
-            new_fields[f] = placeholder
+            if placeholder is not None:
+                new_fields[f] = placeholder
             warnings.append(f"Missing required field: {f}")
     from dataclasses import replace
     return replace(entry, fields=new_fields), warnings

@@ -57,7 +57,7 @@ _DEFAULTS: dict[str, Any] = {
     # Bibliography behavior
     "sort_order":               "key",
     "field_order_style":        "semantic_per_type",
-    "placeholder_style":        "empty_braces",
+    "placeholder_style":        "todo",
     "dry_run_default":          True,
     "find_pdf_tag":             "find-pdf",
     # Lookups

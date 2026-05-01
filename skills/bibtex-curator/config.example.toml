@@ -1,0 +1,192 @@
+# bibtex-curator configuration
+# Copy this file to config.toml in the skill directory and edit to taste.
+# All settings are optional; the values shown here are the defaults.
+
+# =============================================================================
+# Identity / API
+# =============================================================================
+
+# Email for Crossref polite pool. Optional but recommended.
+# When set, requests join Crossref's polite pool for better rate limits.
+# The email is used only for Crossref to contact you if your requests cause
+# issues; it is not added to any mailing list.
+# Leave empty to use the anonymous pool.
+crossref_email = ""
+
+# =============================================================================
+# Field formatting
+# =============================================================================
+
+# Date field convention.
+# "date"  — BibLaTeX style, e.g. date = {2020-08}  (recommended)
+# "year"  — classic BibTeX style, e.g. year = {2020}
+date_field = "date"
+
+# Title protection (wrapping for BibTeX/BibLaTeX case preservation).
+# "double_brace" — title = {{The Title Here}}  (preserves APA capitalisation)
+# "single_brace" — title = {The Title Here}
+# "none"         — title = The Title Here  (not recommended)
+title_protection = "double_brace"
+
+# Range separator for pages and other numeric ranges.
+# "endash"       — 49–100  (Unicode en dash; recommended for BibLaTeX)
+# "hyphen"       — 49-100
+# "latex_double" — 49--100  (classic BibTeX convention)
+range_separator = "endash"
+
+# Author name order in formatted output.
+# "family_given" — Miyake, Akira and Friedman, Naomi P.  (BibTeX convention)
+# "given_family" — Akira Miyake and Naomi P. Friedman
+author_name_order = "family_given"
+
+# ISSN format.
+# "combined"         — 0010-0285 (print), 1095-5623 (online)  (default)
+# "print_only"       — 0010-0285
+# "online_only"      — 1095-5623
+# "crossref_default" — first ISSN returned by Crossref
+issn_format = "combined"
+
+# Unicode handling.
+# "utf8"        — store characters as UTF-8, no LaTeX escapes  (recommended)
+# "latex_escape" — convert Unicode to LaTeX escape sequences
+# "xetex_safe"  — UTF-8 passthrough (alias for utf8, for XeLaTeX users)
+unicode_mode = "utf8"
+
+# =============================================================================
+# Title casing
+# =============================================================================
+
+# Whether to apply APA title casing via the apa-title-case sibling skill.
+# "apply"          — apply APA title case to title, journal, booktitle, series
+# "preserve_input" — leave the title exactly as received from Crossref
+title_case = "apply"
+
+# Path to the apa-title-case skill (used for Python module import).
+# Relative to the bibtex-curator skill directory.
+# The default assumes both skills live under the same parent directory.
+apa_title_case_path = "../apa-title-case"
+
+# =============================================================================
+# Citation keys
+# =============================================================================
+
+# Citation key style.
+# "doi_prefix"       — doi_10.1037_0096-3445.137.2.201  (default)
+# "doi_only"         — 10.1037_0096-3445.137.2.201
+# "author_year"      — miyake2000
+# "author_year_word" — miyake2000unity
+key_style = "doi_prefix"
+
+# Fallback key when no DOI is available.
+# "isbn_prefix" — isbn_978-3-319-20521-5  (default; used for books)
+# "hash"        — hash_ce7f3bf8  (SHA-256 of author+title+year, 8 hex chars)
+# "author_year" — miyake2000
+# "uuid"        — uuid_550e8400-e29b-41d4-a716...
+key_fallback = "isbn_prefix"
+
+# Citation key case.
+# "lower"    — all lowercase  (default)
+# "preserve" — keep as generated
+# "upper"    — all uppercase
+key_case = "lower"
+
+# =============================================================================
+# Bibliography behaviour
+# =============================================================================
+
+# Sort order within the bib file.
+# "key"           — alphabetical by citation key  (default)
+# "author_year"   — by first author family name, then year
+# "append_only"   — new entries appended at end, no re-sort
+# "type_then_key" — group by entry type, then alphabetical by key
+sort_order = "key"
+
+# Field ordering style.
+# "semantic_per_type" — canonical per-type order from §7.1  (default)
+# "alphabetical"      — fields sorted A–Z
+# "bibtex_traditional" — author, title, year, journal first; rest alphabetical
+field_order_style = "semantic_per_type"
+
+# Placeholder text for missing required fields.
+# "todo"              — {TODO}  (default; easy to grep for)
+# "empty_braces"      — {}
+# "omit_with_warning" — field omitted entirely; warning still printed
+placeholder_style = "todo"
+
+# Default to dry-run preview before writing changes.
+# true  — show the proposed entry and ask for approval before writing  (default)
+# false — write immediately without prompting
+dry_run_default = true
+
+# Tag value written to the keywords field for entries with no PDF yet.
+# Used as a find-pdf marker; set to empty string to disable this behaviour.
+find_pdf_tag = "find-pdf"
+
+# =============================================================================
+# Lookups
+# =============================================================================
+
+# Secondary lookup behaviour (Semantic Scholar or OpenAlex cross-validation).
+# "on_incomplete" — fetch secondary when Crossref data appears incomplete  (default)
+# "always"        — always cross-validate, even when Crossref returned full data
+# "never"         — skip secondary lookup entirely
+secondary_lookup = "on_incomplete"
+
+# Secondary lookup source.
+# "semantic_scholar" — Semantic Scholar Graph API  (default; no key required)
+# "openalex"         — OpenAlex API (no key required)
+secondary_source = "semantic_scholar"
+
+# Crossref HTTP timeout in seconds.
+crossref_timeout_seconds = 10
+
+# Number of retries on transient network errors (excludes 404).
+lookup_retry_count = 2
+
+# Directory for caching API responses.
+# Empty string → ~/.cache/bibtex-curator/  (default)
+cache_dir = ""
+
+# How long to keep cached API responses before re-fetching.
+cache_ttl_days = 30
+
+# =============================================================================
+# File handling
+# =============================================================================
+
+# PDF naming convention when copying to the bib directory.
+# "key_based"          — <citation_key>.pdf  (default)
+# "original"           — keep original filename
+# "key_plus_original"  — <key>_original_name.pdf
+pdf_naming = "key_based"
+
+# Behaviour when the target PDF filename already exists.
+# "hash_compare"    — compare SHA-256; skip silently if identical, warn if different  (default)
+# "always_overwrite" — overwrite without asking
+# "always_skip"     — never overwrite; log a warning
+# "ask"             — prompt user each time (interactive only)
+pdf_collision_handling = "hash_compare"
+
+# Format for the file field in bib entries.
+# "jabref"    — :filename.pdf:PDF  (default; JabRef standard)
+# "path_only" — /abs/path/to/file.pdf
+# "bibdesk"   — BibDesk Bdsk-File-1 format (base64 alias)
+# "zotero"    — Zotero attachment URI format
+file_field_format = "jabref"
+
+# =============================================================================
+# Special handling
+# =============================================================================
+
+# How to treat % characters in abstracts (% is a comment character in BibTeX).
+# "replace_with_word" — % → percent  (default; safe for all engines)
+# "escape"            — % → \%  (correct for pdflatex; may break LuaLaTeX)
+# "omit"              — remove the character
+percent_handling = "replace_with_word"
+
+# Entry type for preprints (arXiv, bioRxiv, SSRN, etc.).
+# "online_with_eprint" — @online with eprint/eprinttype/eprintclass  (default; BibLaTeX)
+# "misc"               — @misc with howpublished field
+# "unpublished"        — @unpublished
+# "article"            — @article (if your style requires it)
+preprint_entry_type = "online_with_eprint"
