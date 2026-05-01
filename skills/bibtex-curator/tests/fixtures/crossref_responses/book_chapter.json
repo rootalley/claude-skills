@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message": {
+    "DOI": "10.1007/978-3-319-20521-5_1",
+    "type": "book-chapter",
+    "title": ["Executive Functions and Their Relation to Other Cognitive Processes"],
+    "author": [
+      {"family": "Diamond", "given": "Adele"}
+    ],
+    "container-title": ["Cognitive and Brain Development"],
+    "editor": [
+      {"family": "Jones", "given": "Barry"}
+    ],
+    "publisher": "Springer",
+    "ISBN": ["978-3-319-20521-5"],
+    "page": "1-25",
+    "published": {"date-parts": [[2015]]},
+    "abstract": ""
+  }
+}

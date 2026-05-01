@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message": {
+    "DOI": "10.48550/arxiv.2301.00001",
+    "type": "posted-content",
+    "subtype": "preprint",
+    "title": ["A New Framework for Understanding Executive Functions"],
+    "author": [
+      {"family": "Smith", "given": "John A."},
+      {"family": "Doe", "given": "Jane B."}
+    ],
+    "institution": [{"name": "arXiv"}],
+    "group-title": "cs.AI",
+    "published": {"date-parts": [[2023, 1, 1]]},
+    "abstract": "<jats:p>We propose a new framework.</jats:p>"
+  }
+}

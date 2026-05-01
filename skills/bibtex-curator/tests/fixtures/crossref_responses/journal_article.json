@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message": {
+    "DOI": "10.1037/0096-3445.137.2.201",
+    "type": "journal-article",
+    "title": ["The Unity and Diversity of Executive Functions and Their Contributions to Complex Frontal Lobe Tasks"],
+    "author": [
+      {"family": "Miyake", "given": "Akira"},
+      {"family": "Friedman", "given": "Naomi P."},
+      {"family": "Emerson", "given": "Michael J."},
+      {"family": "Witzki", "given": "Alexander H."},
+      {"family": "Howerter", "given": "Amy"}
+    ],
+    "container-title": ["Cognitive Psychology"],
+    "ISSN": ["0010-0285"],
+    "issn-type": [
+      {"value": "0010-0285", "type": "print"}
+    ],
+    "volume": "41",
+    "issue": "1",
+    "page": "49-100",
+    "published": {"date-parts": [[2000, 8]]},
+    "publisher": "American Psychological Association (APA)",
+    "abstract": "<jats:p>This paper examines the nature and structure of executive functions (EFs).</jats:p>"
+  }
+}
