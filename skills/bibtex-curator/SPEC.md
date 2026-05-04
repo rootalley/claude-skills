@@ -859,6 +859,48 @@ pytest-cov>=4.0
 respx>=0.20
 ```
 
+### 15.5 Runtime environment design
+
+See also section 15.1 for the list of runtime dependencies.
+
+#### Shared venv at `~/.claude/skills/.venv/`
+
+Rather than per-skill virtual environments, a single venv at `~/.claude/skills/.venv/` serves all skills installed in that directory. Each skill's `requirements.txt` remains its own declaration of runtime needs; the shared venv is the union of those installs.
+
+**Why a shared venv?** Simplicity. These skills are small, single-user tools with low risk of dependency conflicts. A shared venv means one place to maintain, one Python version to track, and one `pip install` command during setup.
+
+**Python version:** The venv's interpreter is frozen at creation time. The repo's `.python-version` file (managed by pyenv) is consulted only when running `python -m venv ~/.claude/skills/.venv` from the repo root. To upgrade the venv's Python version, delete the directory and recreate it. The SPEC requires Python 3.11+.
+
+#### Wrapper script (`run.sh`)
+
+Each skill ships a `run.sh` wrapper that handles interpreter resolution and `PYTHONPATH` setup, so callers need not know where the venv lives or which Python to use.
+
+**Why a wrapper rather than PATH activation?** Portability. Claude Code spawns shell commands without inheriting an activated venv from the user's interactive shell. A wrapper script that resolves its own interpreter path works correctly regardless of what the user has activated.
+
+**Why `PYTHONPATH` includes `apa-title-case/scripts`?** The `bibtex_curator` package imports `from title_case import ...` at runtime. Adding the sibling skill's `scripts/` directory to `PYTHONPATH` makes that import work without installing either package in the venv — keeping the install step minimal and the skills independently editable.
+
+#### New-user setup
+
+```bash
+# From the claude-skills repo root:
+
+# 1. Create the shared venv
+python -m venv ~/.claude/skills/.venv
+~/.claude/skills/.venv/bin/pip install httpx pdfplumber
+
+# 2. Symlink both skills
+ln -s "$(pwd)/skills/apa-title-case" ~/.claude/skills/apa-title-case
+ln -s "$(pwd)/skills/bibtex-curator" ~/.claude/skills/bibtex-curator
+
+# 3. Copy default configs
+cp skills/bibtex-curator/config.example.toml skills/bibtex-curator/config.toml
+cp skills/apa-title-case/config.example.toml skills/apa-title-case/config.toml
+
+# 4. Verify
+~/.claude/skills/.venv/bin/python -c "import httpx, pdfplumber; print('OK')"
+~/.claude/skills/bibtex-curator/run.sh --help
+```
+
 ---
 
 ## 16. Testing Requirements

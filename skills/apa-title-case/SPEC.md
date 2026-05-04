@@ -815,6 +815,46 @@ pytest>=7.0
 pytest-cov>=4.0
 ```
 
+### 11.5 Runtime environment design
+
+#### Dual invocation modes
+
+This skill is designed for two complementary uses:
+
+1. **Direct CLI invocation** via `run.sh` — for ad-hoc title-casing of figure captions, presentation headings, or any standalone string without opening a conversation.
+2. **Python module import** by other skills — notably `bibtex-curator`, which imports `from title_case import title_case` to apply APA casing to bibliography titles.
+
+Both modes are served by the same `run.sh` wrapper, which sets up `PYTHONPATH` correctly so that neither use case requires the package to be installed in the venv.
+
+#### Shared venv at `~/.claude/skills/.venv/`
+
+This skill has no third-party runtime dependencies (stdlib only), but it uses the same shared venv as its sibling skills for interpreter consistency. The venv's Python version is frozen at creation time; the repo's `.python-version` file is consulted only when running `python -m venv ~/.claude/skills/.venv` from the repo root. The SPEC requires Python 3.11+.
+
+**Why a shared venv?** Simplicity. A single venv for all skills in `~/.claude/skills/` means one place to maintain and one Python version to track.
+
+#### Wrapper script (`run.sh`)
+
+The wrapper resolves `$SKILLS_ROOT/.venv/bin/python` relative to its own location, sets `PYTHONPATH` to include `scripts/`, and execs Python with `-m title_case`. This makes the invocation portable regardless of which venv or Python the user has activated in their shell.
+
+#### New-user setup
+
+```bash
+# From the claude-skills repo root:
+
+# 1. Create the shared venv (no pip installs needed for this skill alone)
+python -m venv ~/.claude/skills/.venv
+
+# 2. Symlink the skill
+ln -s "$(pwd)/skills/apa-title-case" ~/.claude/skills/apa-title-case
+
+# 3. Copy default config
+cp skills/apa-title-case/config.example.toml skills/apa-title-case/config.toml
+
+# 4. Verify
+~/.claude/skills/apa-title-case/run.sh "the quick brown fox"
+# → The Quick Brown Fox
+```
+
 ---
 
 ## 12. Build Order
