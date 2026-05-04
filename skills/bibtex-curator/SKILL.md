@@ -14,20 +14,18 @@ Do **not** use for browsing, group management, or bulk editing. JabRef handles t
 ## How to invoke
 
 ```bash
-cd skills/bibtex-curator/scripts
-
 # Mode A — PDF
-python -m bibtex_curator add --pdf /path/to/paper.pdf --bib /path/to/refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --pdf /path/to/paper.pdf --bib /path/to/refs.bib
 
-# Mode B — Publisher snippet
-python -m bibtex_curator add --snippet '@article{...}' --bib refs.bib
-python -m bibtex_curator add --snippet-file snippet.bib --bib refs.bib
+# Mode B — Publisher snippet (inline or from file)
+~/.claude/skills/bibtex-curator/run.sh add --snippet '@article{...}' --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --snippet-file snippet.bib --bib refs.bib
 
 # Mode C — Author/title
-python -m bibtex_curator add --title "Executive Functions" --author "Diamond" --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --title "Executive Functions" --author "Diamond" --bib refs.bib
 
 # Validate (stub in v1)
-python -m bibtex_curator validate --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh validate --bib refs.bib
 ```
 
 ## Dry-run behavior
@@ -45,3 +43,23 @@ On completion the skill reports:
 ## Configuration
 
 Copy `config.example.toml` to `config.toml` in the skill directory and edit. See `CONFIGURATION.md` for all options.
+
+## Setup (one-time)
+
+Create the shared venv and install runtime dependencies:
+
+```bash
+# From the claude-skills repo root
+python -m venv ~/.claude/skills/.venv
+~/.claude/skills/.venv/bin/pip install httpx pdfplumber
+
+# Symlink both skills into ~/.claude/skills/
+ln -s "$(pwd)/skills/apa-title-case" ~/.claude/skills/apa-title-case
+ln -s "$(pwd)/skills/bibtex-curator" ~/.claude/skills/bibtex-curator
+
+# Copy the default config
+cp skills/bibtex-curator/config.example.toml skills/bibtex-curator/config.toml
+cp skills/apa-title-case/config.example.toml skills/apa-title-case/config.toml
+```
+
+The wrapper script (`run.sh`) resolves the venv automatically — no shell activation needed.

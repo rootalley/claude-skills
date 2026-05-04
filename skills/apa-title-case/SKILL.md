@@ -1,6 +1,6 @@
 # apa-title-case
 
-Converts text to APA 7th edition title case. Available interactively (ask Claude) or as a Python module.
+Converts text to APA 7th edition title case. Available interactively (ask Claude), via the CLI wrapper, or as a Python module importable by other skills.
 
 ## When to use this skill
 
@@ -8,24 +8,29 @@ Use when the user asks to:
 - "Title-case this heading / title / reference"
 - Apply APA, MLA, Chicago, or similar academic title case (APA rules are used)
 - Fix capitalization in a bibliography or citation title
+- Title-case a figure caption, presentation slide heading, or other standalone string
 
 Do **not** use for sentence-level rewriting, grammar correction, or non-title text.
 
-## Interactive usage
-
-Just pass the text through the Python CLI and return the result:
+## How to invoke
 
 ```bash
-cd skills/apa-title-case/scripts
-python -m title_case "the quick brown fox jumps over the lazy dog"
+# Title-case a string
+~/.claude/skills/apa-title-case/run.sh "the quick brown fox jumps over the lazy dog"
 # → The Quick Brown Fox Jumps Over the Lazy Dog
-```
 
-For a non-English title, pass `--language` to leave it unchanged:
+# Read from stdin
+echo "hello world" | ~/.claude/skills/apa-title-case/run.sh
 
-```bash
-python -m title_case --language fr "le petit prince"
+# Non-English title — pass through unchanged
+~/.claude/skills/apa-title-case/run.sh --language fr "le petit prince"
 # → le petit prince  (French: pass-through)
+
+# Override style for this invocation
+~/.claude/skills/apa-title-case/run.sh --style title_case "every word gets capped"
+
+# Show mixed-case warnings
+~/.claude/skills/apa-title-case/run.sh --show-warnings "myBrand in a title"
 ```
 
 ## Python API
@@ -68,3 +73,20 @@ Key options: `hyphenated_word_capitalization`, `major_word_length_threshold`, `c
 ## Warnings
 
 Tokens with mixed case not found in the preserve-case allowlist generate warnings (e.g., a brand name Claude hasn't seen). Warnings appear in `result.warnings`; the CLI prints them to stderr with `--show-warnings`.
+
+## Setup (one-time)
+
+Create the shared venv (no third-party runtime packages needed for this skill):
+
+```bash
+# From the claude-skills repo root
+python -m venv ~/.claude/skills/.venv
+
+# Symlink the skill into ~/.claude/skills/
+ln -s "$(pwd)/skills/apa-title-case" ~/.claude/skills/apa-title-case
+
+# Copy the default config
+cp skills/apa-title-case/config.example.toml skills/apa-title-case/config.toml
+```
+
+The wrapper script (`run.sh`) resolves the venv automatically — no shell activation needed.
