@@ -5,27 +5,27 @@ A Claude skill that automates the most tedious part of maintaining a BibLaTeX bi
 ## Quick start
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# 1. Create the shared runtime venv (one-time, from the claude-skills repo root)
+python -m venv ~/.claude/skills/.venv
+~/.claude/skills/.venv/bin/pip install httpx pdfplumber
 
-# Copy and edit config
-cp config.example.toml config.toml
-# (edit crossref_email to join Crossref's polite pool)
+# 2. Symlink both skills into ~/.claude/skills/
+ln -s "$(pwd)/skills/apa-title-case" ~/.claude/skills/apa-title-case
+ln -s "$(pwd)/skills/bibtex-curator" ~/.claude/skills/bibtex-curator
 
-# Add from PDF
-python -m bibtex_curator add --pdf paper.pdf --bib refs.bib
+# 3. Copy and edit config
+cp skills/bibtex-curator/config.example.toml skills/bibtex-curator/config.toml
+cp skills/apa-title-case/config.example.toml skills/apa-title-case/config.toml
+# (edit crossref_email in bibtex-curator/config.toml to join Crossref's polite pool)
 
-# Add from publisher snippet
-python -m bibtex_curator add --snippet '@article{...}' --bib refs.bib
-
-# Add by title search
-python -m bibtex_curator add --title "Executive Functions" --author "Diamond" --bib refs.bib
-
-# Validate consistency
-python -m bibtex_curator validate --bib refs.bib
+# 4. Run the skill via its wrapper
+~/.claude/skills/bibtex-curator/run.sh add --pdf paper.pdf --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --snippet '@article{...}' --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --title "Executive Functions" --author "Diamond" --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh validate --bib refs.bib
 ```
 
-Run from `skills/bibtex-curator/scripts/` or add that directory to `PYTHONPATH`.
+The `run.sh` wrapper resolves the shared venv automatically — no shell activation needed.
 
 ## Input modes
 
@@ -34,8 +34,8 @@ Run from `skills/bibtex-curator/scripts/` or add that directory to `PYTHONPATH`.
 Extracts a DOI from the PDF (XMP metadata, then text scan), queries Crossref, and builds a fully formatted entry. If the PDF has no DOI, provide one with `--doi`.
 
 ```bash
-python -m bibtex_curator add --pdf ~/Downloads/miyake2000.pdf --bib refs.bib
-python -m bibtex_curator add --pdf scan.pdf --doi 10.1037/0000000.0 --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --pdf ~/Downloads/miyake2000.pdf --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --pdf scan.pdf --doi 10.1037/0000000.0 --bib refs.bib
 ```
 
 ### Mode B — Publisher BibTeX snippet
@@ -43,8 +43,8 @@ python -m bibtex_curator add --pdf scan.pdf --doi 10.1037/0000000.0 --bib refs.b
 Parses the snippet, normalises formatting, and enriches from Crossref when a DOI is present. Useful after exporting from Google Scholar, a publisher site, or a database.
 
 ```bash
-python -m bibtex_curator add --snippet '@article{miyake2000, ...}' --bib refs.bib
-python -m bibtex_curator add --snippet-file download.bib --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --snippet '@article{miyake2000, ...}' --bib refs.bib
+~/.claude/skills/bibtex-curator/run.sh add --snippet-file download.bib --bib refs.bib
 ```
 
 ### Mode C — Author / title search
@@ -52,7 +52,7 @@ python -m bibtex_curator add --snippet-file download.bib --bib refs.bib
 Searches Crossref by title (plus optional author and year hints) and uses the top result.
 
 ```bash
-python -m bibtex_curator add \
+~/.claude/skills/bibtex-curator/run.sh add \
   --title "The Unity and Diversity of Executive Functions" \
   --author "Miyake" \
   --year 2000 \
@@ -66,7 +66,7 @@ By default (`dry_run_default = true`) the skill shows the proposed entry and col
 To skip the review step:
 
 ```bash
-python -m bibtex_curator add --no-dry-run ...
+~/.claude/skills/bibtex-curator/run.sh add --no-dry-run ...
 ```
 
 ## What the skill does
