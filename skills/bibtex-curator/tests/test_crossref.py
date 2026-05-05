@@ -216,10 +216,19 @@ class TestFormatIssn:
             {"value": "1095-5623", "type": "electronic"},
         ]
         result = _format_issn(issn_types, [], c)
-        assert "print" in result
-        assert "online" in result
-        assert "0010-0285" in result
-        assert "1095-5623" in result
+        assert result == "0010-0285 (print), 1095-5623 (electronic)"
+
+    def test_combined_single_print(self, tmp_path):
+        c = self._cfg(tmp_path)
+        issn_types = [{"value": "0262-8856", "type": "print"}]
+        result = _format_issn(issn_types, ["0262-8856"], c)
+        assert result == "0262-8856 (print)"
+
+    def test_combined_single_electronic(self, tmp_path):
+        c = self._cfg(tmp_path)
+        issn_types = [{"value": "1872-8138", "type": "electronic"}]
+        result = _format_issn(issn_types, ["1872-8138"], c)
+        assert result == "1872-8138 (electronic)"
 
     def test_combined_same_issn(self, tmp_path):
         c = self._cfg(tmp_path)
@@ -228,7 +237,7 @@ class TestFormatIssn:
             {"value": "0010-0285", "type": "electronic"},
         ]
         result = _format_issn(issn_types, [], c)
-        assert "print" not in result  # not combined when same
+        assert "print" not in result  # label omitted when both values identical
         assert "0010-0285" in result
 
     def test_print_only_config(self, tmp_path):

@@ -276,6 +276,20 @@ class TestFormatEntry:
         for line in lines[:-1]:
             assert line.endswith(","), f"Missing comma: {line!r}"
 
+    def test_publisher_excluded_from_article(self, tmp_path):
+        cfg = default_config(tmp_path)
+        entry = make_article(extra_fields={"publisher": "Elsevier BV"})
+        text = format_entry(entry, cfg)
+        # publisher is "N" for @article per §8; must not appear
+        assert "publisher" not in text
+
+    def test_unknown_field_included_as_extra(self, tmp_path):
+        cfg = default_config(tmp_path)
+        entry = make_article(extra_fields={"myfield": "custom_value"})
+        text = format_entry(entry, cfg)
+        # user-defined fields not in any canonical list should still appear
+        assert "myfield" in text
+
     def test_unknown_entry_type_uses_sorted_fields(self, tmp_path):
         cfg = default_config(tmp_path)
         entry = BibEntry(

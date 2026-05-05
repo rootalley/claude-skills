@@ -205,7 +205,7 @@ pages = {49–100}
 ISSN values use hyphens (not ranges; the hyphen is part of the format):
 
 ```
-issn = {0010-0285 (print), 1095-5623 (online)}
+issn = {0010-0285 (print), 1095-5623 (electronic)}
 ```
 
 ### 6.4 Author names
@@ -222,13 +222,15 @@ Compound family names (`Marrero Fernández`) and given names with multiple parts
 
 ### 6.5 ISSN format
 
-For journals with both print and electronic ISSNs:
+When Crossref provides ISSN type information, the type label is always included:
 
 ```
-issn = {0010-0285 (print), 1095-5623 (online)}
+issn = {0010-0285 (print), 1095-5623 (electronic)}   % both types known
+issn = {0262-8856 (print)}                            % only print known
+issn = {1872-8138 (electronic)}                       % only electronic known
 ```
 
-When only one is known:
+When only a raw ISSN list is available (no type info from Crossref):
 
 ```
 issn = {0010-0285}
@@ -552,7 +554,7 @@ range_separator = "endash"
 author_name_order = "family_given"
 
 # ISSN format.
-# Options: "combined" (default, both with print/online tags),
+# Options: "combined" (default, print/electronic labels when type info available),
 #          "print_only", "online_only", "crossref_default"
 issn_format = "combined"
 

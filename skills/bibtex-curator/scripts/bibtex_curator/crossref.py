@@ -79,33 +79,43 @@ def _format_author_list(persons: list[dict[str, str]]) -> str:
 def _format_issn(issn_types: list[dict[str, str]], issn_raw: list[str], config: Config) -> str:
     """Build ISSN field value per §6.5 and config.issn_format."""
     print_issn: str | None = None
-    online_issn: str | None = None
+    electronic_issn: str | None = None
+    has_typed_info = False
 
     for entry in issn_types:
         val = entry.get("value", "").strip()
         kind = entry.get("type", "").lower()
         if kind == "print":
             print_issn = val
+            has_typed_info = True
         elif kind in ("electronic", "online"):
-            online_issn = val
+            electronic_issn = val
+            has_typed_info = True
 
     # Fall back to raw ISSN list if typed entries are empty
-    if not print_issn and not online_issn and issn_raw:
+    if not print_issn and not electronic_issn and issn_raw:
         print_issn = issn_raw[0] if len(issn_raw) > 0 else None
-        online_issn = issn_raw[1] if len(issn_raw) > 1 else None
+        electronic_issn = issn_raw[1] if len(issn_raw) > 1 else None
 
     fmt = config.issn_format
     if fmt == "print_only":
-        return print_issn or online_issn or ""
+        return print_issn or electronic_issn or ""
     if fmt == "online_only":
-        return online_issn or print_issn or ""
+        return electronic_issn or print_issn or ""
     if fmt == "crossref_default":
         return issn_raw[0] if issn_raw else ""
 
-    # "combined" (default): both with labels when both are known
-    if print_issn and online_issn and print_issn != online_issn:
-        return f"{print_issn} (print), {online_issn} (online)"
-    return print_issn or online_issn or ""
+    # "combined" (default): include type labels when Crossref provided type info
+    if has_typed_info:
+        if print_issn and electronic_issn and print_issn != electronic_issn:
+            return f"{print_issn} (print), {electronic_issn} (electronic)"
+        if print_issn and not electronic_issn:
+            return f"{print_issn} (print)"
+        if electronic_issn and not print_issn:
+            return f"{electronic_issn} (electronic)"
+        # Both present but same value: omit label
+        return print_issn or electronic_issn or ""
+    return print_issn or electronic_issn or ""
 
 
 # ---------------------------------------------------------------------------

@@ -153,6 +153,16 @@ def _pdf_destination(bib_path: Path, citation_key: str) -> Path:
     return bib_path.parent / f"{citation_key}.pdf"
 
 
+def _format_file_field(filename: str, config: Config) -> str:
+    fmt = config.file_field_format
+    if fmt == "jabref":
+        return f":{filename}:PDF"
+    if fmt == "path_only":
+        return filename
+    # bibdesk / zotero: use jabref-style as a safe default
+    return f":{filename}:PDF"
+
+
 def _file_hash(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
@@ -414,6 +424,11 @@ def add_entry(
         pdf_destination = _pdf_destination(bib_path, citation_key)
     elif isinstance(input_data, BibSnippetInput) and input_data.pdf_path:
         pdf_destination = _pdf_destination(bib_path, citation_key)
+
+    # Add file field now so it appears in the dry-run preview
+    if pdf_destination is not None:
+        file_value = _format_file_field(pdf_destination.name, config)
+        entry = replace(entry, fields={**entry.fields, "file": file_value})
 
     # --- Step 12 / dry-run: decide whether to write ---
     written = False

@@ -20,7 +20,7 @@ Copy `config.example.toml` to `config.toml` in the skill directory and edit. All
 | `title_protection` | string | `"double_brace"` | `"double_brace"`, `"single_brace"`, `"none"` | Brace-wrapping for title fields to preserve capitalisation. |
 | `range_separator` | string | `"endash"` | `"endash"`, `"hyphen"`, `"latex_double"` | Page range separator: `–`, `-`, or `--`. |
 | `author_name_order` | string | `"family_given"` | `"family_given"`, `"given_family"` | Author name format in output. |
-| `issn_format` | string | `"combined"` | `"combined"`, `"print_only"`, `"online_only"`, `"crossref_default"` | How to format ISSN when both print and online are available. |
+| `issn_format` | string | `"combined"` | `"combined"`, `"print_only"`, `"online_only"`, `"crossref_default"` | How to format ISSN. `"combined"` includes `(print)` / `(electronic)` labels whenever Crossref provides type info. |
 | `unicode_mode` | string | `"utf8"` | `"utf8"`, `"latex_escape"`, `"xetex_safe"` | Character encoding strategy for output. |
 
 ---

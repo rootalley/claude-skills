@@ -76,6 +76,13 @@ FIELD_ORDER: dict[str, list[str]] = {
     ],
 }
 
+# All fields that appear in any canonical entry-type list.
+# Fields in this set that are absent from a specific type's canonical list are "N"
+# (not-used) for that type and must be excluded from its output.
+_ALL_KNOWN_FIELDS: frozenset[str] = frozenset(
+    f for fields in FIELD_ORDER.values() for f in fields
+)
+
 # Entry types that are regular citable entries (not @comment/@string/@preamble).
 _SKIP_TYPES: frozenset[str] = frozenset({"comment", "string", "preamble"})
 
@@ -360,8 +367,14 @@ def format_entry(entry: BibEntry, config: Config) -> str:
     etype = entry.entry_type.lower()
     canonical = FIELD_ORDER.get(etype, [])
 
-    # Build rows in canonical order, then any extra fields alphabetically.
-    extra = sorted(k for k in entry.fields if k not in canonical)
+    # Build rows in canonical order, then truly unknown extra fields alphabetically.
+    # Known BibTeX fields absent from this type's canonical list are "N" (not-used)
+    # per §8 and must be omitted. Only fields not recognised in any entry type's
+    # canonical list (e.g. user-defined or JabRef-specific fields) are appended.
+    extra = sorted(
+        k for k in entry.fields
+        if k not in canonical and k not in _ALL_KNOWN_FIELDS
+    )
     all_names = canonical + extra
 
     rows: list[tuple[str, str]] = []

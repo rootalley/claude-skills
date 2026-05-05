@@ -337,6 +337,24 @@ class TestAddEntryResult:
         result = add_entry(BibSnippetInput(snippet), bib, config=c, dry_run=True)
         assert isinstance(result.warnings, list)
 
+    def test_file_field_present_in_dry_run_when_pdf_provided(self, tmp_path):
+        c = cfg(tmp_path, 'secondary_lookup = "never"\n')
+        bib = empty_bib(tmp_path)
+        pdf = FIXTURES / "pdfs" / "empty_page.pdf"
+        snippet = "@misc{k1,\n  title = {Test},\n}\n"
+        result = add_entry(BibSnippetInput(snippet, pdf_path=pdf), bib, config=c, dry_run=True)
+        assert "file" in result.entry.fields
+        file_val = result.entry.fields["file"]
+        assert file_val.endswith(":PDF")
+        assert file_val.startswith(":")
+
+    def test_file_field_absent_without_pdf(self, tmp_path):
+        c = cfg(tmp_path, 'secondary_lookup = "never"\n')
+        bib = empty_bib(tmp_path)
+        snippet = "@misc{k1,\n  title = {Test},\n}\n"
+        result = add_entry(BibSnippetInput(snippet), bib, config=c, dry_run=True)
+        assert "file" not in result.entry.fields
+
 
 # ---------------------------------------------------------------------------
 # validate_bib (stub)
