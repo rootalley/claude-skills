@@ -56,7 +56,7 @@ The skill accepts input in one of three forms:
 
 **Mode A — PDF only.** User drops a PDF. The skill extracts DOI from PDF metadata or first-page text, queries Crossref, builds the entry.
 
-**Mode B — Publisher BibTeX + optional PDF.** User provides a `.bib` snippet (often pasted, sometimes from a file) and optionally a PDF. The skill parses the snippet, validates and enriches its fields against Crossref, applies formatting rules. If a PDF is also provided, it's copied and the `file` field is set.
+**Mode B — Publisher BibTeX + optional PDF.** User provides a `.bib` snippet (often pasted, sometimes from a file) and optionally a PDF. The skill parses the snippet, validates and enriches its fields against Crossref, applies formatting rules. The snippet's `abstract` field, when present, takes precedence over the Crossref abstract: the publisher is the authoritative source for its own abstract. If a PDF is also provided, it's copied and the `file` field is set.
 
 **Mode C — Author and/or title, no PDF.** User provides a citation in natural language ("the Friedman 2008 paper on heritability of executive functions") or structured. The skill searches Crossref by title, presents top matches for disambiguation, builds the entry from the chosen match. The `file` field is omitted.
 
@@ -254,6 +254,8 @@ The same rule applies to publisher names.
 
 ### 6.7 Abstract handling
 
+When a publisher BibTeX snippet contains an `abstract` field, that value is used as-is — it takes precedence over any abstract returned by Crossref. The publisher is the authoritative source for its own abstract text.
+
 Abstracts from Crossref often contain HTML/XML tags (`<jats:p>`, `<i>`, etc.). The skill:
 
 - Strips all HTML and XML tags.
@@ -261,7 +263,7 @@ Abstracts from Crossref often contain HTML/XML tags (`<jats:p>`, `<i>`, etc.). T
 - Passes through Unicode entities (`&amp;` → `&`, etc.).
 - Replaces `%` characters with the word `percent` (BibTeX comment character).
 
-Resulting abstract is a single-line plain UTF-8 string.
+Resulting abstract is a single-line plain UTF-8 string. If the cleaned result is empty (e.g., the raw value was only JATS tags with no visible text), the abstract field is omitted rather than stored as an empty placeholder.
 
 ### 6.8 Empty placeholders for missing required fields
 

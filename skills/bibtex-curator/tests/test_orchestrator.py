@@ -179,6 +179,47 @@ class TestAddEntryModeB:
         assert "crossref" in result.sources_used
 
     @respx.mock
+    def test_snippet_abstract_preserved_when_crossref_has_none(self, tmp_path):
+        c = cfg(tmp_path, 'dry_run_default = false\nsecondary_lookup = "never"\n')
+        bib = empty_bib(tmp_path)
+        doi = "10.1037/0096-3445.137.2.201"
+        fixture = load_cr_fixture("journal_article.json")
+        # Return fixture without abstract so Crossref provides none
+        msg = {k: v for k, v in fixture["message"].items() if k != "abstract"}
+        respx.get(f"https://api.crossref.org/works/{doi}").mock(
+            return_value=httpx.Response(200, json={"status": "ok", "message": msg})
+        )
+        snippet_abstract = "Publisher-supplied abstract text."
+        snippet = (
+            f"@article{{k1,\n"
+            f"  doi = {{{doi}}},\n"
+            f"  abstract = {{{snippet_abstract}}},\n"
+            f"}}\n"
+        )
+        result = add_entry(BibSnippetInput(snippet), bib, config=c)
+        assert result.entry.fields.get("abstract") == snippet_abstract
+
+    @respx.mock
+    def test_snippet_abstract_preserved_over_crossref_abstract(self, tmp_path):
+        c = cfg(tmp_path, 'dry_run_default = false\nsecondary_lookup = "never"\n')
+        bib = empty_bib(tmp_path)
+        doi = "10.1037/0096-3445.137.2.201"
+        fixture = load_cr_fixture("journal_article.json")
+        respx.get(f"https://api.crossref.org/works/{doi}").mock(
+            return_value=httpx.Response(200, json=fixture)
+        )
+        snippet_abstract = "Publisher-supplied abstract text."
+        snippet = (
+            f"@article{{k1,\n"
+            f"  doi = {{{doi}}},\n"
+            f"  abstract = {{{snippet_abstract}}},\n"
+            f"}}\n"
+        )
+        result = add_entry(BibSnippetInput(snippet), bib, config=c)
+        # Snippet abstract must win over Crossref abstract
+        assert result.entry.fields.get("abstract") == snippet_abstract
+
+    @respx.mock
     def test_snippet_written_to_bib(self, tmp_path):
         c = cfg(tmp_path, 'dry_run_default = false\nsecondary_lookup = "never"\n')
         bib = empty_bib(tmp_path)

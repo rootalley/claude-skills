@@ -134,6 +134,19 @@ class TestParseJournalArticle:
         assert "<jats:p>" not in abstract
         assert "executive functions" in abstract.lower()
 
+    def test_abstract_not_stored_when_empty_after_cleaning(self, tmp_path):
+        c = cfg(tmp_path)
+        # Abstract consisting of only JATS tags with no visible text must not
+        # be stored — it would otherwise overwrite a richer snippet abstract.
+        data = {
+            "message": {
+                **self._data["message"],
+                "abstract": "<jats:p></jats:p>",
+            }
+        }
+        entry = parse_crossref_response(data, c)
+        assert "abstract" not in entry.fields
+
     def test_publisher_extracted(self, tmp_path):
         c = cfg(tmp_path)
         entry = parse_crossref_response(self._data, c)

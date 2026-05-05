@@ -281,8 +281,13 @@ def _gather_from_snippet(
     if doi:
         try:
             cr_entry = crossref_fetch_entry(doi, config)
-            # Merge: Crossref wins for fields it has; snippet provides extras
+            # Merge: Crossref wins for most fields; snippet provides extras.
+            # Abstract is an exception: the publisher snippet is the authoritative
+            # source, so its abstract takes precedence over Crossref's version.
             merged_fields = {**snippet_entry.fields, **cr_entry.fields}
+            snippet_abstract = snippet_entry.fields.get("abstract", "")
+            if snippet_abstract:
+                merged_fields["abstract"] = snippet_abstract
             from dataclasses import replace
             entry = replace(cr_entry, fields=merged_fields)
             sources.append("crossref")

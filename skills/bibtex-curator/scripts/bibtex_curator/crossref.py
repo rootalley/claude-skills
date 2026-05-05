@@ -198,13 +198,17 @@ def parse_crossref_response(data: dict[str, Any], config: Config) -> BibEntry:
     if publisher:
         fields["publisher"] = publisher
 
-    # Abstract
+    # Abstract — only store when the cleaned result is non-empty; an abstract
+    # that consists entirely of JATS tags with no visible text would otherwise
+    # overwrite a richer abstract supplied in a publisher snippet.
     abstract_raw = msg.get("abstract", "")
     if abstract_raw:
-        fields["abstract"] = clean_abstract(
+        cleaned_abstract = clean_abstract(
             abstract_raw,
             percent_handling=config.percent_handling,
         )
+        if cleaned_abstract:
+            fields["abstract"] = cleaned_abstract
 
     # Preprint eprint fields
     if entry_type == "online":
